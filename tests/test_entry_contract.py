@@ -100,6 +100,16 @@ class ProjectDirectoryEntryTests(unittest.TestCase):
         payload["evidence"]["observed_date"] = "19-12-2026"
         self.assertIn("EVIDENCE_DATE_INVALID", validate_entry(payload)["reasons"])
 
+    def test_non_string_review_status_blocks_without_crashing(self):
+        payload = valid_entry()
+        payload["classification"]["review_status"] = ["CODE_AUDITED"]
+        self.assertIn("REVIEW_STATUS_INVALID", validate_entry(payload)["reasons"])
+
+    def test_impossible_calendar_date_blocks(self):
+        payload = valid_entry()
+        payload["evidence"]["observed_date"] = "2026-99-99"
+        self.assertIn("EVIDENCE_DATE_INVALID", validate_entry(payload)["reasons"])
+
     def test_empty_evidence_basis_blocks(self):
         payload = valid_entry()
         payload["evidence"]["basis"] = "   "
