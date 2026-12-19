@@ -59,3 +59,25 @@ This repository is discoverable through the [TRTT Voyage Public Spider Web Direc
 - **Registry source:** [public-spider-web-graph.json](https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json)
 
 This connection provides public navigation and discovery only. It does not establish a runtime integration, shared database or authentication, API/data exchange, deployment coupling, or production readiness. The repository remains independently maintained.
+
+
+---
+
+## Project Directory Steward — Single-Entry Contract
+
+**Hub role:** PROJECT_REGISTRY_STEWARD  
+**Parent authorization:** TRTT-GUP-SPIDER-WEB-MASTER-001 · TheRules PR #238  
+**Contract version:** 1.0.0
+
+This hub defines a small, offline contract for validating one caller-supplied public project-directory entry before it is considered for a directory listing. It does **not** create or replace the canonical public repository fleet registry, which remains owned by the Discovery Hub.
+
+- [Project Directory Entry Contract](docs/PROJECT-DIRECTORY-ENTRY-CONTRACT.md)
+- [Offline validator](project_directory/entry_contract.py)
+- [JSON Schema](schemas/project-directory-entry.schema.json)
+- [Unit tests](tests/test_entry_contract.py)
+
+**Trust boundary:** repository identity, visibility, archive/fork state, classification and evidence date are caller-supplied assertions. The validator checks structure and consistency only; it performs no GitHub/API fetch, no network access and no independent verification. PASS is not authorization, provenance, freshness, registry inclusion, runtime integration or production readiness.
+
+The contract accepts public TRTT-VOYAGE repository entries only. It rejects private visibility, malformed or mismatched GitHub API evidence URLs, unknown fields and unsafe identifiers. No private repository names, metadata, secrets or counts are stored or emitted.
+
+---
