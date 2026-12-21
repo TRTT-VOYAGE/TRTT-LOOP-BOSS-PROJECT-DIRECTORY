@@ -1,6 +1,5 @@
 """Fail-closed structural validation for a single public project-directory entry."""
 from __future__ import annotations
-
 from collections.abc import Mapping
 from datetime import date
 import re
@@ -15,6 +14,7 @@ _EVIDENCE = {"source_url", "observed_date", "basis"}
 _REPO_RE = re.compile(r"^TRTT-VOYAGE/[A-Za-z0-9_.-]+$")
 _BRANCH_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]{0,127}$")
 _CATEGORY_RE = re.compile(r"^[a-z][a-z0-9_]{1,63}$")
+_DATE_RE = re.compile(r"^20[0-9]{2}-[0-9]{2}-[0-9]{2}$")
 _REVIEW_STATES = {"METADATA_ONLY", "README_REVIEWED", "CODE_AUDITED"}
 
 
@@ -84,7 +84,7 @@ def validate_entry(payload: Any) -> dict[str, Any]:
     if not _valid_evidence_url(evidence.get("source_url"), full_name):
         return _block("EVIDENCE_URL_MISMATCH")
     observed_date = evidence.get("observed_date")
-    if not isinstance(observed_date, str):
+    if not isinstance(observed_date, str) or not _DATE_RE.fullmatch(observed_date):
         return _block("EVIDENCE_DATE_INVALID")
     try:
         date.fromisoformat(observed_date)

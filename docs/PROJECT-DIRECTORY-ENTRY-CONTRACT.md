@@ -17,7 +17,7 @@ This contract validates the structure of one caller-supplied public project-dire
 - classification: a controlled project category and an explicit review level: METADATA_ONLY, README_REVIEWED or CODE_AUDITED.
 - evidence: caller-supplied GitHub repository metadata API URL, observed date and short basis statement.
 
-The evidence URL must use the exact public GitHub API host and match the supplied repository owner/name. This is a structural consistency check, not a network request or proof that the URL resolves. The observed date is syntax-checked only; freshness is not independently established.
+The evidence URL must use the exact public GitHub API host and match the supplied repository owner/name. This is a structural consistency check, not a network request or proof that the URL resolves. The observed date must use the exact YYYY-MM-DD calendar-date form in the contract's supported 20xx year range. Alternative ISO 8601 forms (including compact dates and week dates) are rejected even if Python's date parser can interpret them. Impossible calendar dates are also rejected. Freshness is not independently established.
 
 ## Validation and failure behavior
 
@@ -44,4 +44,4 @@ python -m unittest discover -s tests -v
 python -m json.tool schemas/project-directory-entry.schema.json
 ~~~
 
-The unit suite covers valid entries, deterministic output, closed schemas, private visibility, malformed identities and flags, unsafe branch values, invalid classifications, mismatched or untrusted evidence URLs, malformed dates and empty evidence statements.
+The unit suite covers valid entries, deterministic output, closed schemas, private visibility, malformed identities and flags, unsafe branch values, invalid classifications, mismatched or untrusted evidence URLs, strict date-format parity, impossible calendar dates and empty evidence statements.
