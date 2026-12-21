@@ -1,7 +1,7 @@
 import json
+import re
 import unittest
 from pathlib import Path
-
 from project_directory.entry_contract import CONTRACT_VERSION, validate_entry
 
 
@@ -100,15 +100,30 @@ class ProjectDirectoryEntryTests(unittest.TestCase):
         payload["evidence"]["observed_date"] = "19-12-2026"
         self.assertIn("EVIDENCE_DATE_INVALID", validate_entry(payload)["reasons"])
 
-    def test_non_string_review_status_blocks_without_crashing(self):
-        payload = valid_entry()
-        payload["classification"]["review_status"] = ["CODE_AUDITED"]
-        self.assertIn("REVIEW_STATUS_INVALID", validate_entry(payload)["reasons"])
+    def test_python_and_schema_agree_on_strict_calendar_date_format(self):
+        schema_path = Path(__file__).resolve().parents[1] / "schemas" / "project-directory-entry.schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        pattern = re.compile(schema["properties"]["evidence"]["properties"]["observed_date"]["pattern"])
+        for value in ("2026-12-19", "2000-01-01", "2099-12-31"):
+            self.assertIsNotNone(pattern.fullmatch(value))
+            payload = valid_entry()
+            payload["evidence"]["observed_date"] = value
+            self.assertEqual(validate_entry(payload)["decision"], "PASS")
+        for value in ("20261219", "2026-W51-6", "1999-12-31", "2100-01-01", "2026-2-09"):
+            self.assertIsNone(pattern.fullmatch(value))
+            payload = valid_entry()
+            payload["evidence"]["observed_date"] = value
+            self.assertIn("EVIDENCE_DATE_INVALID", validate_entry(payload)["reasons"])
 
     def test_impossible_calendar_date_blocks(self):
         payload = valid_entry()
         payload["evidence"]["observed_date"] = "2026-99-99"
         self.assertIn("EVIDENCE_DATE_INVALID", validate_entry(payload)["reasons"])
+
+    def test_non_string_review_status_blocks_without_crashing(self):
+        payload = valid_entry()
+        payload["classification"]["review_status"] = ["CODE_AUDITED"]
+        self.assertIn("REVIEW_STATUS_INVALID", validate_entry(payload)["reasons"])
 
     def test_empty_evidence_basis_blocks(self):
         payload = valid_entry()
