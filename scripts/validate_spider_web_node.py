@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 import sys
-import yaml
 
 CONTROL_PLANE = "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY"
 
@@ -52,6 +51,11 @@ def validate_document(document: object, expected_node_id: str) -> list[str]:
 
 
 def main() -> int:
+    try:
+        import yaml
+    except ImportError:
+        print("FAIL: PyYAML is required to parse the repository manifest.", file=sys.stderr)
+        return 2
     parser = argparse.ArgumentParser()
     parser.add_argument("--manifest", default=".github/TRTT-SPIDER-WEB-NODE.yml")
     parser.add_argument("--expected-node-id", required=True)
