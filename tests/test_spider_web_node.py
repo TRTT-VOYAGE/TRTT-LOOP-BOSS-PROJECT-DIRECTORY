@@ -1,29 +1,30 @@
 import unittest
-import yaml
 from scripts.validate_spider_web_node import validate_document, CONTROL_PLANE
 
 
 def valid_manifest(node_id="TRTT-VOYAGE/example"):
-    return yaml.safe_load(f"""
-schema_version: "1.0.0"
-node_id: "{node_id}"
-owner: "TRTT-VOYAGE"
-human_owner: "ABU TAHER"
-visibility: "public"
-spider_web:
-  role: "repository-spoke"
-  control_plane: "{CONTROL_PLANE}"
-  fleet_registry_pr: 603
-  discovery_status: "REPOSITORY_SEARCH_VERIFIED"
-  technical_edge_status: "NOT_RUNTIME_TESTED"
-operating_contract:
-  append_only: true
-  deletion_zero: true
-  owner_review_required: true
-  no_credential_exchange: true
-  no_runtime_activation: true
-  preserve_repository_ownership_and_release_process: true
-""")
+    return {
+        "schema_version": "1.0.0",
+        "node_id": node_id,
+        "owner": "TRTT-VOYAGE",
+        "human_owner": "ABU TAHER",
+        "visibility": "public",
+        "spider_web": {
+            "role": "repository-spoke",
+            "control_plane": CONTROL_PLANE,
+            "fleet_registry_pr": 603,
+            "discovery_status": "REPOSITORY_SEARCH_VERIFIED",
+            "technical_edge_status": "NOT_RUNTIME_TESTED",
+        },
+        "operating_contract": {
+            "append_only": True,
+            "deletion_zero": True,
+            "owner_review_required": True,
+            "no_credential_exchange": True,
+            "no_runtime_activation": True,
+            "preserve_repository_ownership_and_release_process": True,
+        },
+    }
 
 
 class NodeContractTests(unittest.TestCase):
