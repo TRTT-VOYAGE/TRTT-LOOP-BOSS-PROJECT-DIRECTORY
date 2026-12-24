@@ -1,9 +1,9 @@
 # Project Directory Entry Contract
 
-**Repository:** TRTT-VOYAGE/TRTT-Spider-Project-Directory  
+**Repository:** TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY  
 **Repository ID:** 1492818842  
 **Hub role:** PROJECT_REGISTRY_STEWARD  
-**Parent authorization:** TRTT-GUP-SPIDER-WEB-MASTER-001 — TheRules PR #238  
+**Parent authorization:** TRTT-GUP-SPIDER-WEB-ECOSYSTEM-002 — TheRules PR #239  
 **Contract version:** 1.0.0  
 **Status:** Offline single-entry structural validator; no runtime integration.
 
