@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "DKLP-0014",
+  "batch_id": "DKLP-BATCH-02-2026-12-25",
+  "generation": 3,
+  "parent_task_id": "DKLP-0011",
+  "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE/pull/9",
+  "repository": {
+    "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY",
+    "repository_id": 1492818842,
+    "visibility": "public",
+    "fork": false,
+    "archived": false,
+    "default_branch": "main",
+    "observed_base_sha": "e3108ffd5bb48ae21ee8e9165cd1a6f7521c6e18"
+  },
+  "preflight": {
+    "readme": "PASS",
+    "repository_instructions": "No AGENTS.md, CONTRIBUTING.md or SECURITY.md found",
+    "license_file": "No LICENSE/LICENCE/COPYING file found; no third-party code copied",
+    "open_pull_requests": [],
+    "workflow_files": [
+      ".github/workflows/project-directory-contract.yml",
+      ".github/workflows/spider-web-route-key-validation.yml"
+    ],
+    "workflow_execution": "NOT_TESTED",
+    "source_paths_reviewed": [
+      "project_directory/entry_contract.py",
+      "scripts/validate_spider_web_node.py",
+      "schemas/project-directory-entry.schema.json",
+      "tests/test_entry_contract.py",
+      "tests/test_spider_web_node.py"
+    ],
+    "scope": "Record the project-directory entry contract and its fail-closed checks for repository identity, canonical GitHub evidence URL and metadata-only review status."
+  },
+  "spider_web": {
+    "node_manifest_path": ".github/TRTT-SPIDER-WEB-NODE.yml",
+    "node_manifest_status": "PRESENT_ON_MAIN",
+    "relationship": "scope_member_and_portfolio_listing_only",
+    "technical_edge_status": "NOT_VERIFIED",
+    "runtime_api_database_deployment": "NOT_TESTED"
+  },
+  "change": {
+    "purpose": "Add the repository-specific First-Step Gate evidence and reconcile the stale node manifest lifecycle.",
+    "third_party_code_added": false,
+    "credentials_or_secrets_added": false,
+    "workflow_dispatch": false,
+    "production_deployment": false,
+    "merge_authority": "OWNER_ONLY",
+    "rollback": "Revert this PR commit; no data migration or runtime state is changed."
+  }
+}
