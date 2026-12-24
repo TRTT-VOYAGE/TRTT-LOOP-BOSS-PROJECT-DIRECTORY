@@ -1,4 +1,4 @@
-# TRTT-Spider-Project-Directory
+# TRTT-LOOP-BOSS-PROJECT-DIRECTORY
 
 ## 👑 DIAMOND KING ASSISTANT — AI COLLABORATOR
 
@@ -69,7 +69,7 @@ Each image is the official visual asset used by that hub's own README. Select an
 
 This repository is discoverable through the [TRTT Voyage Public Spider Web Directory](https://trtt-voyage.github.io/TRTT-Voyage-Publishing-Website/spider-web.html).
 
-- **Registry identity:** `TRTT-VOYAGE/TRTT-Spider-Project-Directory`
+- **Registry identity:** `TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY`
 - **Repository role:** `project_directory_workspace`
 - **Relationship:** public portfolio listing and navigation
 - **Technical dependency:** `false`
@@ -83,7 +83,7 @@ This connection provides public navigation and discovery only. It does not estab
 ## Project Directory Steward — Single-Entry Contract
 
 **Hub role:** PROJECT_REGISTRY_STEWARD  
-**Parent authorization:** TRTT-GUP-SPIDER-WEB-MASTER-001 · TheRules PR #238  
+**Parent authorization:** TRTT-GUP-SPIDER-WEB-ECOSYSTEM-002 · TheRules PR #239  
 **Contract version:** 1.0.0
 
 This hub defines a small, offline contract for validating one caller-supplied public project-directory entry before it is considered for a directory listing. It does **not** create or replace the canonical public repository fleet registry, which remains owned by the Discovery Hub.
